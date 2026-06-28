@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net" agent="Claude" version="24.9.1">
+  <diagram name="Sequence-caching" id="seq-caching-1">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Кеширование списка заказов MES (Cache-Aside, Redis)" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;whiteSpace=wrap;" parent="1" vertex="1">
+          <mxGeometry x="40" y="10" width="700" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeOp" value="Оператор" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="40" y="44" width="150" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeUI" value="MES (UI)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="250" y="44" width="150" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeAPI" value="MES API" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="470" y="44" width="150" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeRedis" value="Redis (кеш)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="700" y="44" width="150" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeDB" value="MES DB" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="920" y="44" width="150" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="sec1" value="Чтение списка заказов" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontStyle=2;fontColor=#666666;whiteSpace=wrap;" parent="1" vertex="1">
+          <mxGeometry x="40" y="104" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" value="открыть список заказов" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="115" y="140" as="sourcePoint" /><mxPoint x="325" y="140" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="GET /orders?status=X" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="325" y="180" as="sourcePoint" /><mxPoint x="545" y="180" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="GET orders:status=X" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="545" y="220" as="sourcePoint" /><mxPoint x="775" y="220" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m4" value="hit: список заказов / miss: пусто" style="html=1;endArrow=open;dashed=1;endFill=0;strokeColor=#333333;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="775" y="260" as="sourcePoint" /><mxPoint x="545" y="260" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m5" value="SELECT заказов по статусу (только при промахе)" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="545" y="310" as="sourcePoint" /><mxPoint x="995" y="310" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m6" value="строки заказов" style="html=1;endArrow=open;dashed=1;endFill=0;strokeColor=#333333;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="995" y="350" as="sourcePoint" /><mxPoint x="545" y="350" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m7" value="SET orders:status=X (страховочный TTL)" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="545" y="390" as="sourcePoint" /><mxPoint x="775" y="390" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="список заказов" style="html=1;endArrow=open;dashed=1;endFill=0;strokeColor=#333333;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="545" y="430" as="sourcePoint" /><mxPoint x="325" y="430" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m9" value="показать список" style="html=1;endArrow=open;dashed=1;endFill=0;strokeColor=#333333;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="325" y="470" as="sourcePoint" /><mxPoint x="115" y="470" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="sec2" value="Запись смены статуса заказа" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontStyle=2;fontColor=#666666;whiteSpace=wrap;" parent="1" vertex="1">
+          <mxGeometry x="40" y="514" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m10" value="взять заказ / сменить статус" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="115" y="560" as="sourcePoint" /><mxPoint x="325" y="560" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="POST /orders/{id}/status" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="325" y="600" as="sourcePoint" /><mxPoint x="545" y="600" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m12" value="UPDATE статус заказа" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="545" y="640" as="sourcePoint" /><mxPoint x="995" y="640" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m13" value="ок" style="html=1;endArrow=open;dashed=1;endFill=0;strokeColor=#333333;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="995" y="680" as="sourcePoint" /><mxPoint x="545" y="680" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m14" value="инвалидация: DEL ключей orders:status=*" style="html=1;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2;fontColor=#b85450;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="545" y="720" as="sourcePoint" /><mxPoint x="775" y="720" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m15" value="ок" style="html=1;endArrow=open;dashed=1;endFill=0;strokeColor=#333333;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="545" y="760" as="sourcePoint" /><mxPoint x="325" y="760" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m16" value="статус обновлён (список перечитается и закешируется заново)" style="html=1;endArrow=open;dashed=1;endFill=0;strokeColor=#333333;rounded=0;verticalAlign=bottom;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="325" y="800" as="sourcePoint" /><mxPoint x="115" y="800" as="targetPoint" /></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
